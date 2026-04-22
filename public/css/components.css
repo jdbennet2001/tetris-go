@@ -1,0 +1,109 @@
+/*
+ * Component visuals for board, tiles, buttons, and panels.
+ */
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-3);
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-cols), var(--cell-size));
+  grid-template-rows: repeat(var(--board-rows), var(--cell-size));
+  gap: 1px;
+  background: #a4b2c0;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  background: #e5edf4;
+}
+
+.cell.filled-I,
+.mini-cell.filled-I { background: #49c4de; }
+.cell.filled-O,
+.mini-cell.filled-O { background: #f2c84b; }
+.cell.filled-T,
+.mini-cell.filled-T { background: #ba72e8; }
+.cell.filled-S,
+.mini-cell.filled-S { background: #62c46d; }
+.cell.filled-Z,
+.mini-cell.filled-Z { background: #e26f6f; }
+.cell.filled-J,
+.mini-cell.filled-J { background: #5a86d6; }
+.cell.filled-L,
+.mini-cell.filled-L { background: #e9a158; }
+.cell.ghost {
+  opacity: 0.35;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--mini-cell-size));
+  grid-template-rows: repeat(4, var(--mini-cell-size));
+  gap: 1px;
+  background: #a4b2c0;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.queue-panel {
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--radius-sm);
+  background: #f3f8fd;
+  padding: var(--space-2);
+}
+
+.queue-panel .mini-grid {
+  --mini-cell-size: min(2.8vw, 16px);
+}
+
+.mini-cell {
+  width: var(--mini-cell-size);
+  height: var(--mini-cell-size);
+  background: #e5edf4;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  background: var(--color-btn);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--color-btn-hover);
+}
+
+.btn:active {
+  background: var(--color-btn-active);
+}
+
+.overlay {
+  position: absolute;
+  inset: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-overlay);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--space-3);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.hidden {
+  display: none;
+}

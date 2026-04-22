@@ -1,0 +1,70 @@
+/*
+ * Breakpoints chosen for iPad landscape/portrait and iPhone widths.
+ * They keep the board visible while stacking side panels when needed.
+ */
+@media (max-width: 1024px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .board-stage {
+    grid-template-columns: minmax(150px, 190px) auto;
+  }
+
+  .info-area {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+
+  .controls-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --cell-size: min(7vw, 26px);
+    --mini-cell-size: min(5.3vw, 18px);
+  }
+
+  .board-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .board-side-panel {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    align-items: start;
+  }
+
+  .next-previews {
+    grid-template-columns: repeat(5, minmax(38px, auto));
+    gap: var(--space-1);
+  }
+
+  .queue-panel .mini-grid {
+    --mini-cell-size: min(4.2vw, 14px);
+  }
+
+  .info-area {
+    grid-template-columns: 1fr;
+  }
+
+  .touch-panel {
+    display: block;
+  }
+
+  .instructions {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .board-side-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) {
+  .touch-panel {
+    display: none;
+  }
+}

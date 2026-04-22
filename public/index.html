@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Static Tetris</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header panel">
+    <h1>Static Tetris</h1>
+    <p class="subtitle">Classic gameplay, static-first architecture.</p>
+  </header>
+
+  <main class="app-shell" aria-label="Tetris game area">
+    <section class="board-area panel" aria-labelledby="board-title">
+      <h2 id="board-title" class="sr-only">Game Board</h2>
+      <div class="board-stage">
+        <div id="game-board" class="game-board" role="grid" aria-label="Tetris board"></div>
+
+        <div class="board-side-panel">
+          <section class="panel stat-panel board-side-card" aria-labelledby="stats-title">
+            <h2 id="stats-title">Stats</h2>
+            <p>Score: <strong id="score-value">0</strong></p>
+            <p>Level: <strong id="level-value">1</strong></p>
+            <p>Lines: <strong id="lines-value">0</strong></p>
+            <p>Best: <strong id="best-score-value">0</strong></p>
+            <p>Status: <strong id="status-value">Ready</strong></p>
+          </section>
+
+          <section class="queue-panel board-side-card" aria-labelledby="queue-title">
+            <h2 id="queue-title">Next 5</h2>
+            <div id="next-previews" class="next-previews" role="list" aria-label="Next five pieces">
+              <div class="next-slot" role="listitem"><div id="next-preview-1" class="mini-grid" role="img" aria-label="Next piece 1"></div></div>
+              <div class="next-slot" role="listitem"><div id="next-preview-2" class="mini-grid" role="img" aria-label="Next piece 2"></div></div>
+              <div class="next-slot" role="listitem"><div id="next-preview-3" class="mini-grid" role="img" aria-label="Next piece 3"></div></div>
+              <div class="next-slot" role="listitem"><div id="next-preview-4" class="mini-grid" role="img" aria-label="Next piece 4"></div></div>
+              <div class="next-slot" role="listitem"><div id="next-preview-5" class="mini-grid" role="img" aria-label="Next piece 5"></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div id="game-overlay" class="overlay hidden" aria-live="polite"></div>
+    </section>
+
+    <aside class="info-area" aria-label="Game information">
+      <section class="panel preview-panel" aria-labelledby="hold-title">
+        <h2 id="hold-title">Hold</h2>
+        <div id="hold-preview" class="mini-grid" role="img" aria-label="Held piece preview"></div>
+      </section>
+
+      <section class="panel controls-panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">Game Controls</h2>
+        <div class="control-row">
+          <button id="start-btn" class="btn" type="button">Start</button>
+          <button id="pause-btn" class="btn" type="button">Pause</button>
+          <button id="restart-btn" class="btn" type="button">Restart</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="panel touch-panel" aria-labelledby="touch-title">
+    <h2 id="touch-title">Touch Controls</h2>
+    <div class="touch-grid">
+      <button class="btn touch-btn" data-touch-action="left" type="button">Left</button>
+      <button class="btn touch-btn" data-touch-action="right" type="button">Right</button>
+      <button class="btn touch-btn" data-touch-action="down" type="button">Down</button>
+      <button class="btn touch-btn" data-touch-action="rotate-cw" type="button">Rotate</button>
+      <button class="btn touch-btn" data-touch-action="hard-drop" type="button">Drop</button>
+      <button class="btn touch-btn" data-touch-action="hold" type="button">Hold</button>
+    </div>
+  </section>
+
+  <footer class="panel instructions" aria-labelledby="instructions-title">
+    <h2 id="instructions-title">Keyboard Help</h2>
+    <p>Left/Right: Move, Down: Soft drop, Up/X: Rotate CW, Z: Rotate CCW, Space: Hard drop, P: Pause, R: Restart, C: Hold.</p>
+  </footer>
+
+  <script src="vendor/jquery.min.js"></script>
+  <script src="vendor/lodash.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/core/board.js"></script>
+  <script src="js/core/pieces.js"></script>
+  <script src="js/core/randomizer.js"></script>
+  <script src="js/core/collision.js"></script>
+  <script src="js/core/rotation.js"></script>
+  <script src="js/core/scoring.js"></script>
+  <script src="js/state/game-state.js"></script>
+  <script src="js/core/game-loop.js"></script>
+  <script src="js/ui/renderer.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/modal.js"></script>
+  <script src="js/ui/controls.js"></script>
+  <script src="js/ui/touch-controls.js"></script>
+  <script src="js/storage/local-storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

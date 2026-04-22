@@ -1,0 +1,30 @@
+/*
+ * Central design tokens so layout and components stay consistent.
+ */
+:root {
+  --font-body: "Trebuchet MS", "Segoe UI", sans-serif;
+  --color-bg: #e7edf3;
+  --color-panel: #f8fbff;
+  --color-panel-border: #b4c2d1;
+  --color-text: #1f2a36;
+  --color-muted: #5a6b7b;
+  --color-btn: #2c6fb7;
+  --color-btn-hover: #235c98;
+  --color-btn-active: #1b4879;
+  --color-overlay: rgba(15, 23, 32, 0.75);
+
+  --board-cols: 10;
+  --board-rows: 20;
+  --cell-size: min(4.3vw, 28px);
+  --mini-cell-size: min(3.7vw, 22px);
+
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 20px;
+  --space-5: 28px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --shadow-soft: 0 8px 24px rgba(22, 40, 58, 0.12);
+}
